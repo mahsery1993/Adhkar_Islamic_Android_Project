@@ -171,7 +171,7 @@ class MainActivity : AppCompatActivity() {
         ViewCompat.requestApplyInsets(rootParent)
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         extractTargetCategoryFromIntent(intent)
