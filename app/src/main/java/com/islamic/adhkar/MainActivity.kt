@@ -25,6 +25,8 @@ import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -55,8 +57,11 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // تفعيل العرض Edge-to-Edge المتوافق مع Android 15 و Android 16 بدون أي دوال قديمة (Deprecated)
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        // تفعيل العرض Edge-to-Edge الرسمي المتوافق مع Android 15/16 وإصدارات أندرويد الأقدم
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        )
         setContentView(R.layout.activity_main)
 
         val insetsController = WindowCompat.getInsetsController(window, window.decorView)
